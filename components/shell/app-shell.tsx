@@ -41,6 +41,7 @@ import { Select } from "@/components/ui/select";
 import { CommandMenu } from "./command-menu";
 import { Island } from "./island";
 import { AlertBell } from "./alert-bell";
+import { AccountMenu } from "./account-menu";
 import { cn } from "@/lib/format";
 import { buildYearReport } from "@/lib/year-report";
 import { ICON_PATHS, ICON_SIZE } from "@/lib/brand";
@@ -520,13 +521,6 @@ function ScrollJump({ y, max }: { y: number; max: number }) {
 }
 
 function Topbar({ onMenu, collapsed, onCollapse, raised }: { onMenu: () => void; collapsed: boolean; onCollapse: () => void; raised: boolean }) {
-  const { user } = useStore();
-  const { account } = useAuth();
-  const multi = (account?.modules.length ?? 0) > 1; // the module switcher takes room in the bar
-  const name = user.name;
-  const role = user.role;
-  const initials = name.split(" ").map((p) => p[0]).join("");
-
   return (
     <header
       className={cn(
@@ -556,13 +550,7 @@ function Topbar({ onMenu, collapsed, onCollapse, raised }: { onMenu: () => void;
         </div>
         <ThemeToggle />
         <AlertBell />
-        <Link href="/parametres" className="flex items-center gap-2.5 rounded-full pr-2" aria-label={`Paramètres du compte de ${name}`}>
-          <span className="grid size-11 place-items-center rounded-full bg-[#f2cdb8] text-[14px] font-semibold text-[#5b2f19]">{initials}</span>
-          <span className={cn("hidden flex-col leading-tight", multi ? "2xl:flex" : "xl:flex")}>
-            <span className="text-[15px] font-medium">{name}</span>
-            <span className="text-[12px] text-muted">{role}</span>
-          </span>
-        </Link>
+        <AccountMenu />
       </div>
     </header>
   );

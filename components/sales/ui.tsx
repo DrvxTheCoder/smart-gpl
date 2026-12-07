@@ -19,9 +19,17 @@ const toneStyle: Record<Tone, string> = {
 };
 
 /** A status pill: tone colour plus text, never colour alone. */
-export function TonePill({ tone, children, className, title }: { tone: Tone; children: React.ReactNode; className?: string; title?: string }) {
+export function TonePill({ tone, children, className, title, size = "md" }: { tone: Tone; children: React.ReactNode; className?: string; title?: string; size?: "sm" | "md" }) {
   return (
-    <span title={title} className={cn("tnum inline-flex h-6 shrink-0 items-center gap-1.5 rounded-md border px-2 text-[12px] font-medium whitespace-nowrap", toneStyle[tone], className)}>
+    <span
+      title={title}
+      className={cn(
+        "tnum inline-flex shrink-0 items-center gap-1.5 rounded-md border font-medium whitespace-nowrap",
+        size === "sm" ? "h-5 px-1.5 text-[9px]" : "h-6 px-2 text-[12px]",
+        toneStyle[tone],
+        className,
+      )}
+    >
       {/* <span className={cn("size-1.5 rounded-full", tone === "ok" ? "bg-ok" : tone === "warn" ? "bg-warn" : "bg-alert")} aria-hidden /> */}
       {children}
     </span>

@@ -69,14 +69,16 @@ export function AlertBell() {
             <ul className="scroll-area max-h-[min(420px,60vh)] overflow-y-auto">
               {list.map((a) => (
                 <li key={a.id}>
-                  <Link href={a.href} onClick={() => setOpen(false)} className="flex items-start gap-3 rounded-xl px-3 py-2.5 hover:bg-board">
-                    <TonePill tone={a.tone} className="mt-0.5">
-                      {a.label}
-                    </TonePill>
-                    <span className="min-w-0">
-                      <span className="block text-[14px] font-medium">{a.title}</span>
-                      <span className="block text-[12px] text-muted">{a.detail}</span>
+                  <Link href={a.href} onClick={() => setOpen(false)} className="block rounded-xl px-3 py-2.5 hover:bg-board">
+                    <span className="flex items-center gap-2">
+                      <span className="min-w-0 flex-1 truncate text-[14px] font-medium" title={a.title}>
+                        {a.title}
+                      </span>
+                      <TonePill tone={a.tone} size="sm">
+                        {a.label}
+                      </TonePill>
                     </span>
+                    <span className="mt-0.5 block truncate text-[12px] text-muted">{a.detail}</span>
                   </Link>
                 </li>
               ))}
